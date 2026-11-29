@@ -13,3 +13,21 @@ def has_digit(password):
             if ch in string.digits:
                  return True
     return False
+
+def has_upper(password):
+    for ch in password:
+          if ch in string.ascii_uppercase:
+               return True
+    return False
+
+def has_lower(password):
+    for ch in password:
+          if ch in string.ascii_lowercase:
+               return True
+    return False
+
+def has_symbol(password):
+    for ch in password:
+          if ch in string.punctuation:
+               return True
+    return False
