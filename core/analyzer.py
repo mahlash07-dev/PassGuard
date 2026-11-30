@@ -31,3 +31,10 @@ def has_symbol(password):
           if ch in string.punctuation:
                return True
     return False
+
+def is_common_password(password):
+    with open("data/common_passwords.txt", encoding="utf-8") as f:
+        common = f.read().splitlines()
+    if password.lower() in common:
+        return True
+    return False
