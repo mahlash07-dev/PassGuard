@@ -38,3 +38,32 @@ def is_common_password(password):
     if password.lower() in common:
         return True
     return False
+
+def analyze_password(password):
+    problems=[]
+    if check_length(password) == "Weak":
+        problems.append("too short")
+    if not has_digit(password):
+        problems.append ("no digit")
+    if not has_upper(password):
+        problems.append("no uppercase")
+    if not has_lower(password):
+        problems.append("no lowercase")
+    if not has_symbol(password):
+        problems.append("no symbol")
+    if is_common_password(password):
+        problems.append("common password")
+
+    count=len(problems)
+    if count==0:
+        level="strong"
+    elif count <= 2:
+        level="good"
+    elif count<= 4:
+        level="normal"
+    else:
+        level="weak"
+
+    return {"level":level  , "problems":problems}
+         
+     
