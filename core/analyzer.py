@@ -1,3 +1,4 @@
+import re
 import string
 
 def check_length(password):
@@ -28,7 +29,7 @@ def has_lower(password):
 
 def has_symbol(password):
     for ch in password:
-          if ch in string.punctuation:
+          if ch in string.punctuation + " ":
                return True
     return False
 
@@ -40,8 +41,8 @@ def is_common_password(password):
     return False
 
 def is_valid_password(password):
-    allowed = string.ascii_letters + string.digits + string.punctuation
-    for ch in password :
+    allowed = string.ascii_letters + string.digits + string.punctuation + " "
+    for ch in password : 
         if ch not in allowed:
             return False
     return True
@@ -61,12 +62,16 @@ def has_repeat(password):
             return True
     return False
 
+def has_word_digits(password):
+    return re.fullmatch(["A-Za-z]+[^A-Za-z0-9]?\d+[^A-Za-z0-9]*" , password]) is not None
+
 def analyze_password(password):
-    problems=[]
+    problems = []
+
     if check_length(password) == "Weak":
         problems.append("too short")
     if not has_digit(password):
-        problems.append ("no digit")
+        problems.append("no digit")
     if not has_upper(password):
         problems.append("no uppercase")
     if not has_lower(password):
@@ -79,17 +84,22 @@ def analyze_password(password):
         problems.append("sequence")
     if has_repeat(password):
         problems.append("repeat")
+    if has_word_digits(password):
+        problems.append("word_digits")
 
-    count=len(problems)
-    if count==0:
-        level="strong"
+    count = len(problems)
+    if count == 0:
+        level = "strong"
     elif count <= 2:
-        level="good"
-    elif count<= 4:
-        level="normal"
+        level = "good"
+    elif count <= 4:
+        level = "normal"
     else:
-        level="weak"
+        level = "weak"
 
-    return {"level":level  , "problems":problems}
-         
-     
+    serious = ["too short", "common password", "sequence", "repeat", "word_digits"]
+    for p in problems:
+        if p in serious and level in ("strong", "good"):
+            level = "normal"
+
+    return {"level": level, "problems": problems}

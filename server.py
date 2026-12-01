@@ -35,7 +35,7 @@ def api_analyze():
             length="too short" not in p,
             variety="no uppercase" not in p and "no lowercase" not in p,
             charset="no digit" not in p and "no symbol" not in p,
-            pattern=not any(x in p for x in ("sequence", "repeat", "common password")),
+            pattern=not any(x in p for x in ("sequence", "repeat", "common password", "word_digits")),
         ),
     )
 
