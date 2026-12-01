@@ -63,7 +63,7 @@ def has_repeat(password):
     return False
 
 def has_word_digits(password):
-    return re.fullmatch(["A-Za-z]+[^A-Za-z0-9]?\d+[^A-Za-z0-9]*" , password]) is not None
+    return re.fullmatch(r"[A-Za-z]+[^A-Za-z0-9]?\d+[^A-Za-z0-9]*", password) is not None
 
 def analyze_password(password):
     problems = []
