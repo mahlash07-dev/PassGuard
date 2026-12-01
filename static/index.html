@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PassGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A1128;
+            --card: #111B3A;
+            --line: #24376e;
+            --blue: #2F6BFF;
+            --green: #2ECC71;
+            --mut: #9fb0dd
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            background: radial-gradient(circle at 70% 0, #14214d, var(--bg) 60%);
+            color: #F5F7FF;
+            font-family: Vazirmatn, Tahoma, sans-serif;
+            min-height: 100vh
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh
+        }
+
+        .side {
+            background: #0b1430;
+            border-left: 1px solid var(--line);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center
+        }
+
+        .side .logo {
+            width: 120px
+        }
+
+        .side h2 {
+            font-size: 1.7rem;
+            font-style: italic;
+            margin-top: 6px
+        }
+
+        .side small {
+            color: var(--mut);
+            font-size: .78rem;
+            direction: ltr;
+            margin: 6px 0 22px
+        }
+
+        .nav {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .nav a {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: #dbe4ff;
+            text-decoration: none
+        }
+
+        .nav a.on,
+        .nav a:hover {
+            background: linear-gradient(90deg, #1c3a8c, #2a58d8);
+            border: 1px solid #4D8DFF55
+        }
+
+        .side .lock {
+            width: 130px;
+            margin-top: auto
+        }
+
+        .side p {
+            color: var(--mut);
+            font-size: .8rem;
+            margin-top: 8px
+        }
+
+        main {
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .top h1 {
+            font-size: 1.7rem
+        }
+
+        .top p {
+            color: var(--mut);
+            margin-top: 4px
+        }
+
+        .badge {
+            border: 1px solid #2ECC7155;
+            background: #0f2a2a;
+            color: var(--green);
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: .85rem
+        }
+
+        .card {
+            background: linear-gradient(160deg, #121e44, #0e1736);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 14px
+        }
+
+        .row {
+            display: flex;
+            gap: 12px
+        }
+
+        .inp {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #0b1430;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0 14px
+        }
+
+        .inp input {
+            flex: 1;
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 1rem;
+            padding: 14px 0;
+            outline: 0;
+            direction: ltr;
+            text-align: left;
+            font-family: inherit
+        }
+
+        .eye {
+            cursor: pointer;
+            color: var(--mut);
+            background: none;
+            border: 0;
+            font-size: 1.1rem
+        }
+
+        .btn {
+            background: linear-gradient(180deg, #3d7bff, #2358d8);
+            color: #fff;
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 26px;
+            font: 600 1rem Vazirmatn, Tahoma;
+            cursor: pointer;
+            box-shadow: 0 0 18px #2F6BFF55
+        }
+
+        .btn:hover {
+            filter: brightness(1.12)
+        }
+
+        .res {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 190px;
+            gap: 18px;
+            align-items: center;
+            margin-top: 18px
+        }
+
+        .tip {
+            background: #0f1c45;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            min-height: 130px
+        }
+
+        .tip b {
+            color: var(--green);
+            display: block;
+            margin-bottom: 6px
+        }
+
+        .tip ul {
+            padding-inline-start: 18px;
+            font-size: .9rem;
+            line-height: 1.9
+        }
+
+        .checks {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: .95rem
+        }
+
+        .checks div {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .checks i {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-style: normal;
+            font-size: .8rem;
+            background: #24376e
+        }
+
+        .checks .ok i {
+            background: var(--green);
+            color: #06210f
+        }
+
+        .checks .bad i {
+            background: #FF4D4D
+        }
+
+        .ringbox {
+            text-align: center
+        }
+
+        .ring {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            margin: auto;
+            background: conic-gradient(var(--c, #24376e) calc(var(--p, 0)*1%), #1a2750 0);
+            display: grid;
+            place-items: center;
+            filter: drop-shadow(0 0 10px var(--c, transparent))
+        }
+
+        .ring>div {
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            background: #0d1634;
+            display: grid;
+            place-items: center;
+            align-content: center
+        }
+
+        .ring strong {
+            font-size: 1.5rem;
+            color: var(--c, #fff)
+        }
+
+        .ringbox small {
+            color: var(--mut);
+            font-size: .72rem;
+            display: block;
+            margin-top: 6px
+        }
+
+        .bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px
+        }
+
+        .hero {
+            display: grid;
+            place-items: center;
+            text-align: center
+        }
+
+        .hero img {
+            max-width: 100%;
+            max-height: 230px
+        }
+
+        .hero b {
+            display: block;
+            margin-top: 8px;
+            line-height: 1.7
+        }
+
+        .tips li {
+            list-style: none;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: .9rem;
+            line-height: 1.7
+        }
+
+        .fld {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .fld select {
+            background: #0b1430;
+            color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            font-family: inherit
+        }
+
+        .cb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 6px 0
+        }
+
+        .out {
+            display: flex;
+            margin-top: 12px;
+            background: #0b1430;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .out span {
+            flex: 1;
+            padding: 13px;
+            direction: ltr;
+            text-align: left;
+            font-family: Consolas, monospace;
+            word-break: break-all;
+            min-height: 46px
+        }
+
+        .out button {
+            background: #16255a;
+            color: #fff;
+            border: 0;
+            padding: 0 16px;
+            cursor: pointer;
+            font-size: 1.1rem
+        }
+
+        .msg {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: .9rem;
+            display: none
+        }
+
+        .msg.ok {
+            display: block;
+            background: #0f2e22;
+            border: 1px solid #2ECC7155;
+            color: var(--green)
+        }
+
+        .msg.err {
+            display: block;
+            background: #33151a;
+            border: 1px solid #FF4D4D55;
+            color: #ff8c8c
+        }
+
+        .ic {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: -4px;
+            margin-inline-end: 6px
+        }
+
+        .nav .ic {
+            color: #6f9bff
+        }
+
+        .tips .ic {
+            color: #4D8DFF;
+            width: 22px;
+            height: 22px;
+            flex: none
+        }
+
+        .out .ic {
+            margin: 0
+        }
+
+        @media(max-width:950px) {
+            .app {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: none
+            }
+
+            .res,
+            .bottom {
+                grid-template-columns: 1fr
+            }
+
+            .row {
+                flex-direction: column
+            }
+
+            main {
+                padding: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="side">
+            <img class="logo" src="/static/img/logo.png" alt="" onerror="this.style.display='none'">
+            <h2>PassGuard</h2><small>Stronger Passwords. Safer You.</small>
+            <nav class="nav">
+                <a class="on" href="#top"><svg class="ic">
+                        <use href="#i-home" />
+                    </svg> داشبورد</a>
+                <a href="#analyze"><svg class="ic">
+                        <use href="#i-chart" />
+                    </svg> تحلیل رمز عبور</a>
+                <a href="#gen"><svg class="ic">
+                        <use href="#i-key" />
+                    </svg> تولید رمز امن</a>
+                <a href="#learn"><svg class="ic">
+                        <use href="#i-cap" />
+                    </svg> آموزش و نکات</a>
+            </nav>
+            <img class="lock" src="/static/img/" alt="" onerror="this.style.display='none'">
+            <p>امنیت دیجیتال، حق شماست...</p>
+        </aside>
+        <main id="top">
+            <div class="top">
+                <div>
+                    <h1>به PassGuard خوش آمدید! </h1>
+                    <p>رمز عبور خود را بررسی کنید یا یک رمز امن بسازید.</p>
+                </div>
+                <div class="badge">● تحلیل محلی، بدون ارسال</div>
+            </div>
+
+            <section class="card" id="analyze">
+                <h3><svg class="ic">
+                        <use href="#i-search" />
+                    </svg> تحلیل امنیت رمز عبور</h3>
+                <div class="row">
+                    <div class="inp"><input id="pw" type="password" placeholder="رمز عبور خود را وارد کنید..."
+                            autocomplete="off"><button class="eye" id="eye" title="نمایش">👁</button></div>
+                    <button class="btn" id="go"><svg class="ic">
+                            <use href="#i-search" />
+                        </svg> بررسی کن</button>
+                </div>
+                <div class="res">
+                    <div class="tip"><b id="tipT">منتظر رمز شما</b>
+                        <div id="tipX" style="font-size:.9rem;line-height:1.9;color:#cfd9ff">رمز را وارد کن و «بررسی کن»
+                            را بزن.</div>
+                    </div>
+                    <div class="checks" id="checks">
+                        <div id="c1"><i>•</i><span>طول رمز: -</span></div>
+                        <div id="c2"><i>•</i><span>تنوع حروف: -</span></div>
+                        <div id="c3"><i>•</i><span>شامل اعداد و نمادها: -</span></div>
+                        <div id="c4"><i>•</i><span>الگوی قابل حدس: -</span></div>
+                    </div>
+                    <div class="ringbox">
+                        <div class="ring" id="ring">
+                            <div><span id="rl"><svg class="ic">
+                                        <use href="#i-shield" />
+                                    </svg></span><strong id="rp">--</strong></div>
+                        </div><small>درصد تقریبی است، نه امتیاز علمی</small>
+                    </div>
+                </div>
+            </section>
+
+            <div class="bottom">
+                <section class="card" id="gen">
+                    <h3><svg class="ic">
+                            <use href="#i-key" />
+                        </svg> تولید رمز امن</h3>
+                    <div class="fld"><span>طول رمز:</span>
+                        <select id="len">
+                            <option>12</option>
+                            <option selected>16</option>
+                            <option>20</option>
+                            <option>24</option>
+                            <option>32</option>
+                        </select>
+                    </div>
+                    <div style="color:var(--mut);font-size:.85rem">نوع کاراکترها:</div>
+                    <label class="cb"><input type="checkbox" id="cl" checked> حروف بزرگ و کوچک</label>
+                    <label class="cb"><input type="checkbox" id="cd" checked> اعداد</label>
+                    <label class="cb"><input type="checkbox" id="cs" checked> نمادها</label>
+                    <button class="btn" id="gbtn" style="width:100%;margin-top:10px"><svg class="ic">
+                            <use href="#i-spark" />
+                        </svg> تولید رمز جدید</button>
+                    <div class="out"><button id="cp" title="کپی">📋</button><span id="po"></span></div>
+                    <div class="msg" id="gm"></div>
+                </section>
+                <section class="card" id="learn">
+                    <h3><svg class="ic">
+                            <use href="#i-cap" />
+                        </svg> نکات مهم امنیتی</h3>
+                    <ul class="tips">
+                        <li><svg class="ic">
+                                <use href="#i-lock" />
+                            </svg>از رمزهای طولانی استفاده کنید (حداقل ۱۲ کاراکتر)</li>
+                        <li><svg class="ic">
+                                <use href="#i-ban" />
+                            </svg>از اطلاعات شخصی مثل تاریخ تولد استفاده نکنید</li>
+                        <li><svg class="ic">
+                                <use href="#i-refresh" />
+                            </svg>رمزهای خود را به‌صورت دوره‌ای تغییر دهید</li>
+                        <li><svg class="ic">
+                                <use href="#i-check" />
+                            </svg>از یک رمز برای چند حساب استفاده نکنید</li>
+                    </ul>
+                </section>
+                <section class="card hero">
+                    <img src="/static/img/hero.jpg" alt="" onerror="this.style.display='none'">
+                    <b>با PassGuard<br>در دنیای دیجیتال، امن‌تر باشید!</b>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script>
+        const $ = id => document.getElementById(id);
+        const COL = { weak: "#FF4D4D", normal: "#FFA640", good: "#4D8DFF", strong: "#2ECC71" };
+        const LBL = { weak: "امنیت پایین", normal: "امنیت متوسط", good: "امنیت خوب", strong: "امنیت بالا" };
+        const fa = n => Number(n).toLocaleString("fa-IR");
+
+        async function post(url, data) {
+            try {
+                const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+                let j = {};
+                try { j = await r.json(); } catch (e) { j = { error: "سرور جواب درست نداد (کد " + r.status + ")" }; }
+                return [r.ok, j];
+            } catch (e) {
+                return [false, { error: "به سرور وصل نشد. مطمئن شو python server.py هنوز در ترمینال روشن است." }];
+            }
+        }
+
+        function check(id, ok, text) {
+            const e = $(id);
+            e.className = ok ? "ok" : "bad";
+            e.querySelector("i").textContent = ok ? "✓" : "✕";
+            e.querySelector("span").textContent = text;
+        }
+
+        async function analyze() {
+            const pw = $("pw").value;
+            if (!pw) return;
+            const [ok, d] = await post("/api/analyze", { password: pw });
+            const t = $("tipT"), x = $("tipX");
+            if (!ok) {
+                t.textContent = "خطا"; t.style.color = "#ff8c8c"; x.textContent = d.error;
+                return;
+            }
+            const c = d.checks;
+            check("c1", c.length, "طول رمز: " + fa(d.length) + " کاراکتر");
+            check("c2", c.variety, "تنوع حروف: " + (c.variety ? "عالی" : "ضعیف"));
+            check("c3", c.charset, "شامل اعداد و نمادها: " + (c.charset ? "بله" : "خیر"));
+            check("c4", c.pattern, "الگوی قابل حدس: " + (c.pattern ? "ندارد" : "دارد"));
+            const ring = $("ring");
+            ring.style.setProperty("--p", d.percent);
+            ring.style.setProperty("--c", COL[d.level]);
+            $("rl").textContent = LBL[d.level];
+            $("rp").textContent = fa(d.percent) + "٪";
+            x.textContent = "";
+            if (d.messages.length === 0) {
+                t.textContent = "عالی است!"; t.style.color = "#2ECC71";
+                x.textContent = "مشکلی پیدا نشد؛ احتمال حدس زدن رمز شما کم است.";
+            } else {
+                t.textContent = "پیشنهادها"; t.style.color = "#FFA640";
+                const ul = document.createElement("ul");
+                d.messages.forEach(m => { const li = document.createElement("li"); li.textContent = m; ul.appendChild(li); });
+                x.appendChild(ul);
+            }
+        }
+        $("go").onclick = analyze;
+        $("pw").addEventListener("keydown", e => { if (e.key === "Enter") analyze(); });
+        $("eye").onclick = () => { const p = $("pw"); p.type = p.type === "password" ? "text" : "password"; };
+
+        async function gen() {
+            const [ok, d] = await post("/api/generate", {
+                length: +$("len").value,
+                letters: $("cl").checked,
+                digits: $("cd").checked,
+                symbols: $("cs").checked
+            });
+            const m = $("gm");
+            $("po").textContent = ok ? d.password : "";
+            m.textContent = ok ? "رمز با موفقیت تولید شد!" : d.error;
+            m.className = "msg " + (ok ? "ok" : "err");
+        }
+        $("gbtn").onclick = gen;
+        $("cp").onclick = async () => {
+            const t = $("po").textContent;
+            if (!t) return;
+            try { await navigator.clipboard.writeText(t); $("gm").textContent = "کپی شد!"; $("gm").className = "msg ok"; } catch (e) { }
+        };
+    </script>
+</body>
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 11l9-8 9 8v10H3z" />
+        <path d="M9 21v-6h6v6" />
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M5 21V10M12 21V4M19 21v-8" />
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="4" />
+        <path d="M11 12l9-9M17 6l3 3M15 8l2 2" />
+    </symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24">
+        <path d="M2 9l10-5 10 5-10 5z" />
+        <path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-5-5" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+        <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M5.6 5.6l12.8 12.8" />
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12l3 3 5-6" />
+    </symbol>
+</svg>
+
+</html>

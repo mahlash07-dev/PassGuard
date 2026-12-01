@@ -39,6 +39,28 @@ def is_common_password(password):
         return True
     return False
 
+def is_valid_password(password):
+    allowed = string.ascii_letters + string.digits + string.punctuation
+    for ch in password :
+        if ch not in allowed:
+            return False
+    return True
+
+def has_sequence(password):
+    sequences = ["0123456789", "abcdefghijklmnopqrstuvwxyz", "qwertyuiop", "asdfghjkl", "zxcvbnm"]
+    lower = password.lower()
+    for seq in sequences:
+        for i in range(len(seq) - 4):
+            piece = seq[i:i+5]
+            if piece in lower or piece[::-1] in lower:
+                return True
+    return False
+def has_repeat(password):
+    for i in range(len(password) -2):
+        if password[i] == password[i+1] == password [i+2]:
+            return True
+    return False
+
 def analyze_password(password):
     problems=[]
     if check_length(password) == "Weak":
@@ -53,6 +75,10 @@ def analyze_password(password):
         problems.append("no symbol")
     if is_common_password(password):
         problems.append("common password")
+    if has_sequence(password):
+        problems.append("sequence")
+    if has_repeat(password):
+        problems.append("repeat")
 
     count=len(problems)
     if count==0:
