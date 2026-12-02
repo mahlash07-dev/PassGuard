@@ -29,7 +29,7 @@ def has_lower(password):
 
 def has_symbol(password):
     for ch in password:
-          if ch in string.punctuation + " ":
+          if ch in string.punctuation :
                return True
     return False
 
@@ -41,7 +41,7 @@ def is_common_password(password):
     return False
 
 def is_valid_password(password):
-    allowed = string.ascii_letters + string.digits + string.punctuation + " "
+    allowed = string.ascii_letters + string.digits + string.punctuation 
     for ch in password : 
         if ch not in allowed:
             return False

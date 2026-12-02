@@ -20,6 +20,8 @@ def home():
 @app.post("/api/analyze")
 def api_analyze():
     pw = (request.get_json(silent=True) or {}).get("password", "")
+    if " " in pw:
+        return jsonify(error="رمز نباید فاصله (space) داشته باشد.") , 400
     if not pw:
         return jsonify(error="رمز را وارد کن."), 400
     if not is_valid_password(pw):
